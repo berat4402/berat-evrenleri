@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Karakter | BERAT EVRENLERİ</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080d19;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 35px 15px;
+  background: #101a30;
+  border-bottom: 2px solid #d6ad45;
+}
+
+h1, h2 {
+  color: #f3c957;
+}
+
+.back {
+  display: inline-block;
+  color: #f3c957;
+  margin: 20px;
+  text-decoration: none;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: #14213a;
+  border: 1px solid #354969;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.card p {
+  color: #c3cee0;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+#karakter-adi {
+  font-size: 30px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8998ae;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>BERAT EVRENLERİ</h1>
+  <p>Karakter Bilgileri</p>
+</header>
+
+<a class="back" href="javascript:history.back()">← Geri Dön</a>
+
+<main>
+
+  <div class="card">
+    <h1 id="karakter-adi">Karakter yükleniyor...</h1>
+    <p id="karakter-evren"></p>
+  </div>
+
+  <div class="card">
+    <h2>Genel Bilgiler</h2>
+    <p><strong>Yaş:</strong> <span id="yas"></span></p>
+    <p><strong>Durum:</strong> <span id="durum"></span></p>
+  </div>
+
+  <div class="card">
+    <h2>Aile</h2>
+    <p id="aile"></p>
+  </div>
+
+  <div class="card">
+    <h2>Güçler</h2>
+    <p id="gucler"></p>
+  </div>
+
+  <div class="card">
+    <h2>Karakterin Hikâyesi</h2>
+    <p id="hikaye"></p>
+  </div>
+
+</main>
+
+<footer>BERAT EVRENLERİ © 2026</footer>
+
+<script>
+async function karakterYukle() {
+
+  const parametreler = new URLSearchParams(
+    window.location.search
+  );
+
+  const karakterId = parametreler.get("id");
+
+  try {
+
+    const cevap = await fetch("karakterler.json");
+
+    if (!cevap.ok) {
+      throw new Error("Dosya bulunamadı.");
+    }
+
+    const veri = await cevap.json();
+
+    const karakter = veri.karakterler.find(
+      k => String(k.id) === karakterId
+    );
+
+    if (!karakter) {
+      document.getElementById("karakter-adi").textContent =
+        "Karakter bulunamadı";
+      return;
+    }
+
+    function yaz(id, deger) {
+      document.getElementById(id).textContent =
+        deger ?? "Belirtilmemiş";
+    }
+
+    yaz("karakter-adi", karakter.ad);
+    yaz("karakter-evren", karakter.evren);
+    yaz("yas", karakter.yas);
+    yaz("durum", karakter.durum);
+    yaz("hikaye", karakter.hikaye);
+
+    yaz(
+      "aile",
+      Array.isArray(karakter.aile)
+        ? karakter.aile.join(", ") || "Belirtilmemiş"
+        : "Belirtilmemiş"
+    );
+
+    yaz(
+      "gucler",
+      Array.isArray(karakter.gucler)
+        ? karakter.gucler.join(", ") || "Belirtilmemiş"
+        : "Belirtilmemiş"
+    );
+
+    document.title =
+      karakter.ad + " | BERAT EVRENLERİ";
+
+  } catch (hata) {
+
+    document.getElementById("karakter-adi").textContent =
+      "Karakter bilgileri yüklenemedi.";
+
+  }
+}
+
+karakterYukle();
+</script>
+
+</body>
+  </html>
+  
