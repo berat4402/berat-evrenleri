@@ -55,6 +55,13 @@ main {
   border-radius: 10px;
   padding: 15px;
   margin: 12px 0;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.character-card:hover {
+  border-color: #f3c957;
+  transform: translateY(-3px);
 }
 
 .character-card h3 {
@@ -64,7 +71,6 @@ main {
 
 .character-card p {
   color: #c3cee0;
-  overflow-wrap: anywhere;
 }
 
 footer {
@@ -150,7 +156,7 @@ async function karakterleriYukle() {
     );
 
     if (karakterler.length === 0) {
-      liste.innerHTML = "<p>Henüz karakter eklenmemiş.</p>";
+      liste.textContent = "Henüz karakter eklenmemiş.";
       return;
     }
 
@@ -160,38 +166,30 @@ async function karakterleriYukle() {
       const kart = document.createElement("div");
       kart.className = "character-card";
 
-      function guvenliMetin(metin) {
-        return String(metin ?? "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#039;");
-      }
+      const baslik = document.createElement("h3");
+      baslik.textContent = karakter.ad;
 
-      const aile = Array.isArray(karakter.aile)
-        ? karakter.aile.map(guvenliMetin).join(", ")
-        : "Belirtilmemiş";
+      const yas = document.createElement("p");
+      yas.textContent = "Yaş: " + (karakter.yas ?? "Belirtilmemiş");
 
-      const gucler = Array.isArray(karakter.gucler)
-        ? karakter.gucler.map(guvenliMetin).join(", ")
-        : "Belirtilmemiş";
+      const durum = document.createElement("p");
+      durum.textContent = "Durum: " + (karakter.durum || "Belirtilmemiş");
 
-      kart.innerHTML = `
-        <h3>${guvenliMetin(karakter.ad)}</h3>
-        <p><strong>Yaş:</strong> ${guvenliMetin(karakter.yas ?? "Belirtilmemiş")}</p>
-        <p><strong>Aile:</strong> ${aile || "Belirtilmemiş"}</p>
-        <p><strong>Güçler:</strong> ${gucler || "Belirtilmemiş"}</p>
-        <p><strong>Durum:</strong> ${guvenliMetin(karakter.durum || "Belirtilmemiş")}</p>
-        <p><strong>Hikâye:</strong> ${guvenliMetin(karakter.hikaye || "Henüz eklenmemiş")}</p>
-      `;
+      kart.appendChild(baslik);
+      kart.appendChild(yas);
+      kart.appendChild(durum);
+
+      kart.addEventListener("click", () => {
+        window.location.href =
+          "karakter.html?id=" + encodeURIComponent(karakter.id);
+      });
 
       liste.appendChild(kart);
     });
 
   } catch (hata) {
-    liste.innerHTML =
-      "<p>Karakterler yüklenemedi. Lütfen daha sonra tekrar dene.</p>";
+    liste.textContent =
+      "Karakterler yüklenemedi. Lütfen dosyaları kontrol et.";
   }
 }
 
