@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BERAT EVRENLERİ</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #080b14;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: #101522;
+      padding: 22px;
+      border-bottom: 2px solid #d4a832;
+      text-align: center;
+    }
+
+    header h1 {
+      color: #e8bd50;
+      font-size: 30px;
+      letter-spacing: 2px;
+    }
+
+    header p {
+      color: #8dbdff;
+      margin-top: 8px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px;
+      background: #111827;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+    }
+
+    nav a:hover {
+      background: #d4a832;
+      color: black;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 65px 20px;
+      background: linear-gradient(135deg, #101a35, #080b14);
+    }
+
+    .hero h2 {
+      color: #e8bd50;
+      font-size: 34px;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: #c5d4ed;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 35px 20px;
+    }
+
+    .section-title {
+      color: #e8bd50;
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 27px;
+    }
+
+    .universes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .universe-card {
+      background: #141d30;
+      border: 1px solid #34476a;
+      border-radius: 14px;
+      padding: 28px 18px;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .universe-card:hover {
+      border-color: #e8bd50;
+      transform: translateY(-4px);
+    }
+
+    .universe-card h3 {
+      color: #e8bd50;
+      margin-bottom: 12px;
+    }
+
+    .universe-card p {
+      color: #bdc9dc;
+      font-size: 14px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-top: 35px;
+    }
+
+    .feature {
+      background: #111827;
+      padding: 22px;
+      text-align: center;
+      border-radius: 10px;
+      border: 1px solid #263858;
+    }
+
+    .feature h3 {
+      color: #8dbdff;
+      margin-bottom: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #9ba8bb;
+      border-top: 1px solid #34476a;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>BERAT EVRENLERİ</h1>
+    <p>Bütün evrenler tek bir yerde!</p>
+  </header>
+
+  <nav>
+    <a href="#anasayfa">Ana Sayfa</a>
+    <a href="#evrenler">Evrenler</a>
+    <a href="#bolumler">Bölümler</a>
+  </nav>
+
+  <section class="hero" id="anasayfa">
+    <h2>BERAT EVRENLERİ'NE HOŞ GELDİN!</h2>
+    <p>
+      Karakterleri keşfet, aile bağlarını incele,
+      dünyaları gez ve hikâyeleri öğren.
+      <br>
+      Beş evrenin kapıları burada açılıyor!
+    </p>
+  </section>
+
+  <main class="container">
+
+    <h2 class="section-title" id="evrenler">
+      EVRENLERİMİZ
+    </h2>
+
+    <div class="universes">
+
+      <div class="universe-card">
+        <h3>VANKİNG EVRENİ</h3>
+        <p>Vanking evreninin karakterlerini ve hikâyelerini keşfet.</p>
+      </div>
+
+      <div class="universe-card">
+        <h3>ALTIN EVRENİ</h3>
+        <p>Altın evreninin dünyalarını ve karakterlerini keşfet.</p>
+      </div>
+
+      <div class="universe-card">
+        <h3>LASTKING</h3>
+        <p>LastKing evreninin hikâyesini keşfet.</p>
+      </div>
+
+      <div class="universe-card">
+        <h3>4. EVREN</h3>
+        <p>Yeni bilgiler yakında eklenecek.</p>
+      </div>
+
+      <div class="universe-card">
+        <h3>5. EVREN</h3>
+        <p>Yeni bilgiler yakında eklenecek.</p>
+      </div>
+
+    </div>
+
+    <h2 class="section-title" id="bolumler" style="margin-top:50px">
+      SİTE BÖLÜMLERİ
+    </h2>
+
+    <div class="features">
+
+      <div class="feature">
+        <h3>Karakterler</h3>
+        <p>Karakter bilgileri</p>
+      </div>
+
+      <div class="feature">
+        <h3>Aile Ağaçları</h3>
+        <p>Aile bağları</p>
+      </div>
+
+      <div class="feature">
+        <h3>Dünyalar</h3>
+        <p>Dünya ve şehirler</p>
+      </div>
+
+      <div class="feature">
+        <h3>Hikâyeler</h3>
+        <p>Sezonlar ve bölümler</p>
+      </div>
+
+      <div class="feature">
+        <h3>Eşyalar</h3>
+        <p>Silahlar ve özel eşyalar</p>
+      </div>
+
+      <div class="feature">
+        <h3>Serüvenler</h3>
+        <p>Unutulmaz maceralar</p>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer>
+    © 2026 BERAT EVRENLERİ
+    <br>
+    Tüm evrenler tek bir yerde!
+  </footer>
+
+</body>
+</html>
