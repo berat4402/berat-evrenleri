@@ -1,0 +1,19 @@
+
+{
+  "dunyalar": [
+    {
+      "id": 1,
+      "ad": "Ana Dünya",
+      "evren": "Vanking Evreni",
+      "bilgi": "Ana Dünya hakkında bilgiler buraya yazılacak.",
+      "karakterler": [
+        "Vanking",
+        "HAVKAR"
+      ],
+      "ogretilenGucler": [
+        "Mavi Enerji",
+        "Zihin Gücü"
+      ]
+    }
+  ]
+}
