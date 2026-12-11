@@ -1,0 +1,14 @@
+{
+  "karakterler": [
+    {
+      "id": 1,
+      "ad": "Örnek Karakter",
+      "evren": "Vanking Evreni",
+      "yas": 25,
+      "aile": [],
+      "gucler": [],
+      "durum": "Hayatta",
+      "hikaye": "Bu karakterin hikayesi buraya yazılacak."
+    }
+  ]
+}
