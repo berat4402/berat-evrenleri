@@ -5,33 +5,40 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VANKİNG EVRENİ | BERAT EVRENLERİ</title>
+
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   background: #080d19;
   color: white;
   font-family: Arial, sans-serif;
 }
+
 header {
   text-align: center;
   padding: 35px 15px;
   background: #101a30;
   border-bottom: 2px solid #d6ad45;
 }
+
 h1, h2 { color: #f3c957; }
 header p { color: #c3cee0; }
+
 main {
   max-width: 1000px;
   margin: auto;
   padding: 20px;
 }
+
 .back {
   display: inline-block;
   color: #f3c957;
   margin: 15px;
   text-decoration: none;
 }
+
 .section {
   background: #14213a;
   border: 1px solid #354969;
@@ -39,7 +46,27 @@ main {
   padding: 20px;
   margin: 18px 0;
 }
+
 .section p { color: #c3cee0; }
+
+.character-card {
+  background: #0d192e;
+  border: 1px solid #354969;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 12px 0;
+}
+
+.character-card h3 {
+  color: #f3c957;
+  margin-top: 0;
+}
+
+.character-card p {
+  color: #c3cee0;
+  overflow-wrap: anywhere;
+}
+
 footer {
   text-align: center;
   padding: 25px;
@@ -47,6 +74,7 @@ footer {
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -65,7 +93,9 @@ footer {
 
   <div class="section">
     <h2>Karakterler</h2>
-    <p>Evrenin karakterleri burada listelenecek.</p>
+    <div id="karakter-listesi">
+      <p>Karakterler yükleniyor...</p>
+    </div>
   </div>
 
   <div class="section">
@@ -102,6 +132,71 @@ footer {
 
 <footer>BERAT EVRENLERİ © 2026</footer>
 
+<script>
+async function karakterleriYukle() {
+  const liste = document.getElementById("karakter-listesi");
+
+  try {
+    const cevap = await fetch("karakterler.json");
+
+    if (!cevap.ok) {
+      throw new Error("Karakter dosyası bulunamadı.");
+    }
+
+    const veri = await cevap.json();
+
+    const karakterler = veri.karakterler.filter(
+      karakter => karakter.evren === "Vanking Evreni"
+    );
+
+    if (karakterler.length === 0) {
+      liste.innerHTML = "<p>Henüz karakter eklenmemiş.</p>";
+      return;
+    }
+
+    liste.innerHTML = "";
+
+    karakterler.forEach(karakter => {
+      const kart = document.createElement("div");
+      kart.className = "character-card";
+
+      function guvenliMetin(metin) {
+        return String(metin ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      const aile = Array.isArray(karakter.aile)
+        ? karakter.aile.map(guvenliMetin).join(", ")
+        : "Belirtilmemiş";
+
+      const gucler = Array.isArray(karakter.gucler)
+        ? karakter.gucler.map(guvenliMetin).join(", ")
+        : "Belirtilmemiş";
+
+      kart.innerHTML = `
+        <h3>${guvenliMetin(karakter.ad)}</h3>
+        <p><strong>Yaş:</strong> ${guvenliMetin(karakter.yas ?? "Belirtilmemiş")}</p>
+        <p><strong>Aile:</strong> ${aile || "Belirtilmemiş"}</p>
+        <p><strong>Güçler:</strong> ${gucler || "Belirtilmemiş"}</p>
+        <p><strong>Durum:</strong> ${guvenliMetin(karakter.durum || "Belirtilmemiş")}</p>
+        <p><strong>Hikâye:</strong> ${guvenliMetin(karakter.hikaye || "Henüz eklenmemiş")}</p>
+      `;
+
+      liste.appendChild(kart);
+    });
+
+  } catch (hata) {
+    liste.innerHTML =
+      "<p>Karakterler yüklenemedi. Lütfen daha sonra tekrar dene.</p>";
+  }
+}
+
+karakterleriYukle();
+</script>
+
 </body>
-      </html>
-      
+</html>
