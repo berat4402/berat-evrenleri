@@ -2,182 +2,117 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karakter Detayı - BERAT EVRENLERİ</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 25px;
+      background: #080d18;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
 
-<title>Karakter | BERAT EVRENLERİ</title>
+    .kutu {
+      max-width: 600px;
+      margin: 35px auto;
+      padding: 25px;
+      background: #121d30;
+      border: 1px solid #c9a227;
+      border-radius: 15px;
+    }
 
-<style>
-* {
-  box-sizing: border-box;
-}
+    h1 {
+      color: #e5bd45;
+      text-align: center;
+    }
 
-body {
-  margin: 0;
-  background: #080d19;
-  color: white;
-  font-family: Arial, sans-serif;
-}
+    .bilgi {
+      padding: 12px;
+      margin: 10px 0;
+      background: #1c2b43;
+      border-radius: 8px;
+    }
 
-header {
-  text-align: center;
-  padding: 35px 15px;
-  background: #101a30;
-  border-bottom: 2px solid #d6ad45;
-}
+    .etiket {
+      color: #e5bd45;
+      font-weight: bold;
+    }
 
-h1, h2 {
-  color: #f3c957;
-}
-
-.back {
-  display: inline-block;
-  color: #f3c957;
-  margin: 20px;
-  text-decoration: none;
-}
-
-main {
-  max-width: 850px;
-  margin: auto;
-  padding: 20px;
-}
-
-.card {
-  background: #14213a;
-  border: 1px solid #354969;
-  border-radius: 12px;
-  padding: 22px;
-  margin-bottom: 20px;
-}
-
-.card p {
-  color: #c3cee0;
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-}
-
-#karakter-adi {
-  font-size: 30px;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #8998ae;
-}
-</style>
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      color: #e5bd45;
+      text-decoration: none;
+    }
+  </style>
 </head>
-
 <body>
 
-<header>
-  <h1>BERAT EVRENLERİ</h1>
-  <p>Karakter Bilgileri</p>
-</header>
-
-<a class="back" href="javascript:history.back()">← Geri Dön</a>
-
-<main>
-
-  <div class="card">
-    <h1 id="karakter-adi">Karakter yükleniyor...</h1>
-    <p id="karakter-evren"></p>
+  <div class="kutu" id="karakter">
+    Karakter yükleniyor...
   </div>
 
-  <div class="card">
-    <h2>Genel Bilgiler</h2>
-    <p><strong>Yaş:</strong> <span id="yas"></span></p>
-    <p><strong>Durum:</strong> <span id="durum"></span></p>
-  </div>
+  <script>
+    const id = new URLSearchParams(location.search).get("id");
 
-  <div class="card">
-    <h2>Aile</h2>
-    <p id="aile"></p>
-  </div>
+    fetch("karakterler.json")
+      .then(response => response.json())
+      .then(data => {
+        const karakter = data.karakterler.find(k => k.id == id);
+        const alan = document.getElementById("karakter");
 
-  <div class="card">
-    <h2>Güçler</h2>
-    <p id="gucler"></p>
-  </div>
+        if (!karakter) {
+          alan.innerHTML = "<h1>Karakter bulunamadı</h1>";
+          return;
+        }
 
-  <div class="card">
-    <h2>Karakterin Hikâyesi</h2>
-    <p id="hikaye"></p>
-  </div>
+        function listeYaz(liste) {
+          return liste && liste.length ? liste.join(", ") : "Belirtilmemiş";
+        }
 
-</main>
+        alan.innerHTML = `
+          <h1>${karakter.ad}</h1>
 
-<footer>BERAT EVRENLERİ © 2026</footer>
+          <div class="bilgi">
+            <span class="etiket">Yaş:</span>
+            ${karakter.yas ?? "Belirtilmemiş"}
+          </div>
 
-<script>
-async function karakterYukle() {
+          <div class="bilgi">
+            <span class="etiket">Durum:</span>
+            ${karakter.durum || "Belirtilmemiş"}
+          </div>
 
-  const parametreler = new URLSearchParams(
-    window.location.search
-  );
+          <div class="bilgi">
+            <span class="etiket">Anne:</span>
+            ${karakter.anne || "Belirtilmemiş"}
+          </div>
 
-  const karakterId = parametreler.get("id");
+          <div class="bilgi">
+            <span class="etiket">Baba:</span>
+            ${karakter.baba || "Belirtilmemiş"}
+          </div>
 
-  try {
+          <div class="bilgi">
+            <span class="etiket">Kardeşler:</span>
+            ${listeYaz(karakter.kardesler)}
+          </div>
 
-    const cevap = await fetch("karakterler.json");
+          <div class="bilgi">
+            <span class="etiket">Abiler:</span>
+            ${listeYaz(karakter.abiler)}
+          </div>
 
-    if (!cevap.ok) {
-      throw new Error("Dosya bulunamadı.");
-    }
-
-    const veri = await cevap.json();
-
-    const karakter = veri.karakterler.find(
-      k => String(k.id) === karakterId
-    );
-
-    if (!karakter) {
-      document.getElementById("karakter-adi").textContent =
-        "Karakter bulunamadı";
-      return;
-    }
-
-    function yaz(id, deger) {
-      document.getElementById(id).textContent =
-        deger ?? "Belirtilmemiş";
-    }
-
-    yaz("karakter-adi", karakter.ad);
-    yaz("karakter-evren", karakter.evren);
-    yaz("yas", karakter.yas);
-    yaz("durum", karakter.durum);
-    yaz("hikaye", karakter.hikaye);
-
-    yaz(
-      "aile",
-      Array.isArray(karakter.aile)
-        ? karakter.aile.join(", ") || "Belirtilmemiş"
-        : "Belirtilmemiş"
-    );
-
-    yaz(
-      "gucler",
-      Array.isArray(karakter.gucler)
-        ? karakter.gucler.join(", ") || "Belirtilmemiş"
-        : "Belirtilmemiş"
-    );
-
-    document.title =
-      karakter.ad + " | BERAT EVRENLERİ";
-
-  } catch (hata) {
-
-    document.getElementById("karakter-adi").textContent =
-      "Karakter bilgileri yüklenemedi.";
-
-  }
-}
-
-karakterYukle();
-</script>
+          <a href="index.html">← Ana Sayfaya Dön</a>
+        `;
+      })
+      .catch(() => {
+        document.getElementById("karakter").innerHTML =
+          "<h1>Karakter bilgileri yüklenemedi.</h1>";
+      });
+  </script>
 
 </body>
-  </html>
-  
+</html>
