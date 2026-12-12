@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sezonlar - BERAT EVRENLERİ</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #080d18;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+h1, h2, h3 { color: #e5bd45; }
+
+.container {
+  max-width: 900px;
+  margin: auto;
+}
+
+.bolum {
+  background: #121d30;
+  border: 1px solid #c9a227;
+  border-radius: 14px;
+  padding: 20px;
+  margin: 18px 0;
+}
+
+.bolum-karti {
+  background: #1c2b43;
+  border: 1px solid #344761;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 12px 0;
+}
+
+.bilgi {
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.geri {
+  display: inline-block;
+  color: #e5bd45;
+  background: #1c2b43;
+  padding: 12px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>SEZONLAR</h1>
+  <p>BERAT EVRENLERİ</p>
+</header>
+
+<div class="container">
+  <div id="sezon-listesi">Sezonlar yükleniyor...</div>
+
+  <a class="geri" href="index.html">← Ana Sayfaya Dön</a>
+</div>
+
+<script>
+async function sezonlariYukle() {
+  const liste = document.getElementById("sezon-listesi");
+
+  const parametreler = new URLSearchParams(location.search);
+  const evren = parametreler.get("evren");
+
+  if (!evren) {
+    liste.textContent = "Evren belirtilmedi.";
+    return;
+  }
+
+  try {
+    const cevap = await fetch("./sezonlar.json");
+
+    if (!cevap.ok) throw new Error();
+
+    const veri = await cevap.json();
+
+    const sezonlar = veri.sezonlar.filter(
+      sezon => sezon.evren === evren
+    );
+
+    liste.innerHTML = "";
+
+    if (sezonlar.length === 0) {
+      liste.textContent = "Bu evrene henüz sezon eklenmemiş.";
+      return;
+    }
+
+    sezonlar.forEach(sezon => {
+      const kutu = document.createElement("div");
+      kutu.className = "bolum";
+
+      const baslik = document.createElement("h2");
+      baslik.textContent = sezon.ad;
+
+      const durum = document.createElement("p");
+      durum.className = "bilgi";
+      durum.textContent = "Durum: " + sezon.durum;
+
+      kutu.append(baslik, durum);
+
+      (sezon.bolumler || []).forEach(bolum => {
+        const kart = document.createElement("div");
+        kart.className = "bolum-karti";
+
+        const bolumBaslik = document.createElement("h3");
+        bolumBaslik.textContent = bolum.ad;
+
+        const aciklama = document.createElement("p");
+        aciklama.className = "bilgi";
+        aciklama.textContent = bolum.aciklama || "Açıklama yok.";
+
+        const karakterler = document.createElement("p");
+        karakterler.className = "bilgi";
+        karakterler.textContent =
+          "Görünen karakterler: " +
+          ((bolum.karakterler || []).join(", ") || "Belirtilmemiş");
+
+        kart.append(bolumBaslik, aciklama, karakterler);
+        kutu.appendChild(kart);
+      });
+
+      liste.appendChild(kutu);
+    });
+
+  } catch (hata) {
+    liste.textContent = "Sezonlar yüklenemedi. sezonlar.json dosyasını kontrol et.";
+  }
+}
+
+sezonlariYukle();
+</script>
+
+</body>
+</html>
