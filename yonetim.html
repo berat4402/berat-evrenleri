@@ -5,26 +5,116 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BERAT EVRENLERİ - Yönetim</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:16px;background:#080d18;color:white;font-family:Arial}
+
+body{
+ margin:0;
+ padding:12px;
+ background:#080d18;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
 .container{max-width:850px;margin:auto}
-header{text-align:center;padding:18px}
+
+header{text-align:center;padding:15px}
+
 h1,h2{color:#e5bd45}
-.panel{background:#121d30;border:1px solid #c9a227;border-radius:12px;padding:16px;margin:14px 0}
-button{background:#1c2b43;color:#e5bd45;border:1px solid #c9a227;border-radius:8px;padding:12px;cursor:pointer;margin:4px}
+
+.panel{
+ background:#121d30;
+ border:1px solid #c9a227;
+ border-radius:12px;
+ padding:15px;
+ margin:14px 0;
+}
+
+button{
+ background:#1c2b43;
+ color:#e5bd45;
+ border:1px solid #c9a227;
+ border-radius:8px;
+ padding:13px;
+ cursor:pointer;
+ margin:4px;
+ font-size:15px;
+ touch-action:manipulation;
+}
+
 button:active{background:#405878}
-input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;background:#080d18;color:white;border:1px solid #344761;border-radius:8px}
-textarea{min-height:85px}
-label{display:block;color:#e5bd45;margin-top:8px}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+input,textarea,select{
+ width:100%;
+ padding:13px;
+ margin:7px 0 14px;
+ background:#080d18;
+ color:white;
+ border:1px solid #344761;
+ border-radius:8px;
+ font-size:16px;
+}
+
+textarea{min-height:90px}
+
+label{
+ display:block;
+ color:#e5bd45;
+ margin-top:8px;
+}
+
+.menu{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+}
+
+.menu button{width:100%;margin:0}
+
 .hidden{display:none}
-.item{background:#1c2b43;padding:13px;border-radius:9px;margin:10px 0}
+
+.item{
+ background:#1c2b43;
+ padding:13px;
+ border-radius:9px;
+ margin:10px 0;
+ overflow-wrap:anywhere;
+}
+
 .small{font-size:12px;color:#b8c4d6}
+
 .danger{color:#ffaaaa;border-color:#a94343}
-#status{padding:10px;background:#1c2b43;border-radius:8px}
+
+#status{
+ padding:12px;
+ background:#1c2b43;
+ border-radius:8px;
+ overflow-wrap:anywhere;
+}
+
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:5px;
+}
+
+.actions button{flex:1}
+
+a{color:#e5bd45}
+
+hr{border-color:#344761}
+
+@media(max-width:480px){
+ body{padding:8px}
+ .panel{padding:12px}
+ header{padding:8px}
+ h1{font-size:24px}
+ .actions{display:grid;grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
+
 <body>
 <div class="container">
 
@@ -45,60 +135,86 @@ label{display:block;color:#e5bd45;margin-top:8px}
 
 <div class="panel">
 <h2 id="baslik">Düzenleme Alanı</h2>
+
 <div id="editor" class="hidden">
-<form id="form">
+<form id="form" onsubmit="return false">
 <div id="alanlar"></div>
-<button type="submit">KAYDET</button>
-<button type="button" onclick="temizle()">Temizle</button>
+
+<button type="button" onclick="kaydetFormu()">
+KAYDET
+</button>
+
+<button type="button" onclick="temizle()">
+Temizle
+</button>
 </form>
 </div>
 </div>
 
 <div class="panel">
 <h2>Kayıtlar</h2>
+
 <select id="gorunum" onchange="listele()">
 <option value="aktif">Aktif kayıtlar</option>
 <option value="arsiv">Arşivdekiler</option>
 <option value="hepsi">Tüm kayıtlar</option>
 </select>
-<div id="liste"></div>
+
+<div id="liste">Önce kategori seç.</div>
 </div>
 
 <div class="panel">
 <h2>Veri Yönetimi</h2>
+
 <label>JSON dosyası içe aktar</label>
+
 <select id="dosyaTuru">
 <option value="karakterler">Karakterler</option>
 <option value="dunyalar">Dünyalar</option>
 <option value="sezonlar">Sezonlar</option>
 <option value="yedek">Tam yedek</option>
 </select>
+
 <input type="file" id="dosya" accept=".json">
-<button onclick="iceAktar()">JSON İçe Aktar</button>
+
+<button type="button" onclick="iceAktar()">
+JSON İçe Aktar
+</button>
+
 <hr>
-<button onclick="indir('karakterler')">Karakterleri İndir</button>
-<button onclick="indir('dunyalar')">Dünyaları İndir</button>
-<button onclick="indir('sezonlar')">Sezonları İndir</button>
-<button onclick="indir('yedek')">Tam Yedek İndir</button>
+
+<button type="button" onclick="indir('karakterler')">
+Karakterleri İndir
+</button>
+
+<button type="button" onclick="indir('dunyalar')">
+Dünyaları İndir
+</button>
+
+<button type="button" onclick="indir('sezonlar')">
+Sezonları İndir
+</button>
+
+<button type="button" onclick="indir('yedek')">
+Tam Yedek İndir
+</button>
 </div>
 
 <div class="panel">
 <h2>Durum</h2>
 <p id="status">Sistem hazır.</p>
-<p class="small">Taslaklar bu cihazın tarayıcısında saklanır. GitHub dosyaları otomatik değişmez.</p>
+<p class="small">
+Taslaklar bu cihazın tarayıcısında saklanır.
+GitHub dosyaları otomatik değişmez.
+</p>
 </div>
 
 <a href="index.html">← Ana sayfa</a>
+
 </div>
 
 <script>
 const KEY="berat_evrenleri_kisisel_v2";
-
-const bos={
- karakterler:[],
- dunyalar:[],
- sezonlar:[]
-};
 
 let db=oku();
 let tur="";
@@ -108,13 +224,21 @@ let bolumSezon=null;
 function oku(){
  try{
   const x=JSON.parse(localStorage.getItem(KEY));
-  if(x)return {
-   karakterler:Array.isArray(x.karakterler)?x.karakterler:[],
-   dunyalar:Array.isArray(x.dunyalar)?x.dunyalar:[],
-   sezonlar:Array.isArray(x.sezonlar)?x.sezonlar:[]
-  };
+
+  if(x){
+   return {
+    karakterler:Array.isArray(x.karakterler)?x.karakterler:[],
+    dunyalar:Array.isArray(x.dunyalar)?x.dunyalar:[],
+    sezonlar:Array.isArray(x.sezonlar)?x.sezonlar:[]
+   };
+  }
  }catch(e){}
- return {karakterler:[],dunyalar:[],sezonlar:[]};
+
+ return {
+  karakterler:[],
+  dunyalar:[],
+  sezonlar:[]
+ };
 }
 
 function durum(yazi,basarili=true){
@@ -130,7 +254,7 @@ function kaydet(){
   listele();
   return true;
  }catch(e){
-  durum("HATA: "+e.message,false);
+  durum("Kayıt hatası: "+e.message,false);
   return false;
  }
 }
@@ -139,15 +263,18 @@ function ac(t){
  tur=t;
  duzenlenen=null;
  bolumSezon=null;
+
  document.getElementById("editor").classList.remove("hidden");
  document.getElementById("baslik").textContent="Yeni "+t;
+
  alanlariOlustur();
  temizle();
  listele();
 }
 
 function evren(){
- return `<label>Evren</label>
+ return `
+ <label>Evren</label>
  <select id="evren">
  <option>Vanking Evreni</option>
  <option>Altın Evreni</option>
@@ -177,7 +304,7 @@ function alanlariOlustur(){
   h+=input("Baba","baba");
   h+=input("Kardeşler (virgülle ayır)","kardesler");
   h+=input("Abiler","abiler");
-  h+=input("Güçler","gucler");
+  h+=input("Güçler (virgülle ayır)","gucler");
   h+=metin("Spoiler","spoiler");
  }
 
@@ -193,17 +320,23 @@ function alanlariOlustur(){
  if(tur==="sezonlar"){
   h+=input("Sezon adı","ad");
   h+=evren();
-  h+=`<label>Durum</label>
+
+  h+=`
+  <label>Durum</label>
   <select id="durum">
   <option>Hazırlanıyor</option>
   <option>Yayında</option>
   <option>Tamamlandı</option>
   </select>`;
+
   h+=metin("Spoiler","spoiler");
  }
 
  if(tur==="bolumler"){
-  h+=`<label>Sezon</label><select id="sezonId"></select>`;
+  h+=`
+  <label>Sezon</label>
+  <select id="sezonId"></select>`;
+
   h+=input("Bölüm adı","ad");
   h+=metin("Açıklama","aciklama");
   h+=input("Karakterler","karakterler");
@@ -211,20 +344,19 @@ function alanlariOlustur(){
  }
 
  document.getElementById("alanlar").innerHTML=h;
- if(tur==="bolumler")sezonlariDoldur();
-}
 
-function sezonlariDoldur(){
- const s=document.getElementById("sezonId");
- if(!s)return;
- s.innerHTML=db.sezonlar.map(x=>
- `<option value="${x.id}">${guven(x.ad)} - ${guven(x.evren)}</option>`
- ).join("");
+ if(tur==="bolumler"){
+  sezonlariDoldur();
+ }
 }
 
 function guven(x){
  return String(x??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  }[c]));
 }
 
@@ -244,14 +376,19 @@ function temizle(){
  document.getElementById("form").reset();
  duzenlenen=null;
  bolumSezon=null;
+
+ if(tur==="bolumler"){
+  sezonlariDoldur();
+ }
+
+ document.getElementById("baslik").textContent="Yeni "+tur;
 }
 
-document.getElementById("form").addEventListener("submit",function(e){
- e.preventDefault();
-
+function kaydetFormu(){
  if(!tur)return;
 
  const ad=val("ad");
+
  if(!ad){
   alert("Ad alanını doldur!");
   return;
@@ -263,20 +400,32 @@ document.getElementById("form").addEventListener("submit",function(e){
  }
 
  let arr=db[tur];
- let x={ad:ad,arsivde:false};
+
+ if(!Array.isArray(arr))return;
+
+ let x={
+  ad:ad,
+  arsivde:false
+ };
 
  if(tur==="karakterler"){
   Object.assign(x,{
-   evren:val("evren"),yas:Number(val("yas"))||0,
-   durum:val("durum"),anne:val("anne"),baba:val("baba"),
-   kardesler:dizi("kardesler"),abiler:dizi("abiler"),
-   gucler:dizi("gucler"),spoiler:val("spoiler")
+   evren:val("evren"),
+   yas:Number(val("yas"))||0,
+   durum:val("durum"),
+   anne:val("anne"),
+   baba:val("baba"),
+   kardesler:dizi("kardesler"),
+   abiler:dizi("abiler"),
+   gucler:dizi("gucler"),
+   spoiler:val("spoiler")
   });
  }
 
  if(tur==="dunyalar"){
   Object.assign(x,{
-   evren:val("evren"),bilgi:val("bilgi"),
+   evren:val("evren"),
+   bilgi:val("bilgi"),
    karakterler:dizi("karakterler"),
    ogretilenGucler:dizi("ogretilenGucler"),
    spoiler:val("spoiler")
@@ -285,17 +434,25 @@ document.getElementById("form").addEventListener("submit",function(e){
 
  if(tur==="sezonlar"){
   Object.assign(x,{
-   evren:val("evren"),durum:val("durum"),
-   bolumler:[],spoiler:val("spoiler")
+   evren:val("evren"),
+   durum:val("durum"),
+   bolumler:[],
+   spoiler:val("spoiler")
   });
  }
 
  if(duzenlenen!==null){
   const eski=arr.find(a=>Number(a.id)===Number(duzenlenen));
+
   if(!eski)return;
+
   x.id=eski.id;
   x.arsivde=eski.arsivde||false;
-  if(tur==="sezonlar")x.bolumler=eski.bolumler||[];
+
+  if(tur==="sezonlar"){
+   x.bolumler=eski.bolumler||[];
+  }
+
   arr[arr.indexOf(eski)]=x;
  }else{
   x.id=yeniId(arr);
@@ -306,17 +463,30 @@ document.getElementById("form").addEventListener("submit",function(e){
   temizle();
   alert("Kayıt tamamlandı!");
  }
-});
+}
+
+function sezonlariDoldur(){
+ const s=document.getElementById("sezonId");
+ if(!s)return;
+
+ s.innerHTML=db.sezonlar.map(x=>
+  `<option value="${x.id}">${guven(x.ad)} - ${guven(x.evren)}</option>`
+ ).join("");
+}
 
 function bolumKaydet(){
  const sid=Number(val("sezonId"));
+
  const s=db.sezonlar.find(x=>Number(x.id)===sid);
+
  if(!s){
   alert("Önce bir sezon oluşturmalısın!");
   return;
  }
 
- if(!Array.isArray(s.bolumler))s.bolumler=[];
+ if(!Array.isArray(s.bolumler)){
+  s.bolumler=[];
+ }
 
  const x={
   id:duzenlenen!==null?duzenlenen:yeniId(s.bolumler),
@@ -328,11 +498,17 @@ function bolumKaydet(){
  };
 
  if(duzenlenen!==null){
-  const i=s.bolumler.findIndex(b=>Number(b.id)===Number(duzenlenen));
+  const i=s.bolumler.findIndex(
+   b=>Number(b.id)===Number(duzenlenen)
+  );
+
   if(i<0)return;
+
   x.arsivde=s.bolumler[i].arsivde||false;
   s.bolumler[i]=x;
- }else s.bolumler.push(x);
+ }else{
+  s.bolumler.push(x);
+ }
 
  if(kaydet()){
   temizle();
@@ -343,14 +519,21 @@ function bolumKaydet(){
 function listele(){
  const alan=document.getElementById("liste");
  const gor=document.getElementById("gorunum").value;
+
  let items=[];
 
  if(tur==="bolumler"){
-  db.sezonlar.forEach(s=>(s.bolumler||[]).forEach(b=>
-   items.push({...b,sezonId:s.id,sezonAdi:s.ad})
-  ));
+  db.sezonlar.forEach(s=>{
+   (s.bolumler||[]).forEach(b=>{
+    items.push({
+     ...b,
+     sezonId:s.id,
+     sezonAdi:s.ad
+    });
+   });
+  });
  }else if(tur){
-  items=db[tur].map(x=>({...x}));
+  items=(db[tur]||[]).map(x=>({...x}));
  }else{
   alan.innerHTML="Önce kategori seç.";
   return;
@@ -365,44 +548,77 @@ function listele(){
  alan.innerHTML=items.length?items.map(x=>`
  <div class="item">
  <b>${guven(x.ad)}</b>
- <p class="small">${guven(x.evren||x.sezonAdi||"")}</p>
- <button onclick="duzenle(${x.id},${x.sezonId??"null"})">Düzenle</button>
- <button onclick="arsivle(${x.id},${x.sezonId??"null"})">${x.arsivde?"Arşivden çıkar":"Arşivle"}</button>
- <button class="danger" onclick="sil(${x.id},${x.sezonId??"null"})">Sil</button>
- </div>`).join(""):"Henüz kayıt yok.";
+
+ <p class="small">
+ ${guven(x.evren||x.sezonAdi||"")}
+ </p>
+
+ <div class="actions">
+ <button onclick="duzenle(${x.id},${x.sezonId??"null"})">
+ Düzenle
+ </button>
+
+ <button onclick="arsivle(${x.id},${x.sezonId??"null"})">
+ ${x.arsivde?"Arşivden çıkar":"Arşivle"}
+ </button>
+
+ <button class="danger" onclick="sil(${x.id},${x.sezonId??"null"})">
+ Sil
+ </button>
+ </div>
+ </div>
+ `).join(""):"Henüz kayıt yok.";
 }
 
 function duzenle(id,sid=null){
  duzenlenen=id;
  bolumSezon=sid;
+
  acEditor();
 
  let x;
+
  if(tur==="bolumler"){
   const s=db.sezonlar.find(a=>Number(a.id)===Number(sid));
+
   x=s?.bolumler?.find(a=>Number(a.id)===Number(id));
+
   if(!x)return;
+
   document.getElementById("sezonId").value=sid;
+
   doldur("aciklama",x.aciklama);
   doldur("karakterler",(x.karakterler||[]).join(", "));
  }else{
   x=db[tur].find(a=>Number(a.id)===Number(id));
+
   if(!x)return;
+
   if(tur==="karakterler"){
-   ["evren","yas","durum","anne","baba","spoiler"].forEach(k=>doldur(k,x[k]));
+   ["evren","yas","durum","anne","baba","spoiler"]
+    .forEach(k=>doldur(k,x[k]));
+
    doldur("kardesler",(x.kardesler||[]).join(", "));
    doldur("abiler",(x.abiler||[]).join(", "));
    doldur("gucler",(x.gucler||[]).join(", "));
   }
+
   if(tur==="dunyalar"){
    ["evren","bilgi","spoiler"].forEach(k=>doldur(k,x[k]));
+
    doldur("karakterler",(x.karakterler||[]).join(", "));
    doldur("ogretilenGucler",(x.ogretilenGucler||[]).join(", "));
   }
-  if(tur==="sezonlar")["evren","durum","spoiler"].forEach(k=>doldur(k,x[k]));
+
+  if(tur==="sezonlar"){
+   ["evren","durum","spoiler"].forEach(k=>doldur(k,x[k]));
+  }
  }
+
  doldur("ad",x.ad);
+
  document.getElementById("baslik").textContent="Kayıt düzenleniyor";
+
  window.scrollTo(0,0);
 }
 
@@ -418,14 +634,17 @@ function doldur(id,v){
 function bul(id,sid){
  if(tur==="bolumler"){
   const s=db.sezonlar.find(x=>Number(x.id)===Number(sid));
+
   return s?.bolumler?.find(x=>Number(x.id)===Number(id));
  }
+
  return db[tur]?.find(x=>Number(x.id)===Number(id));
 }
 
 function arsivle(id,sid=null){
  const x=bul(id,sid);
  if(!x)return;
+
  x.arsivde=!x.arsivde;
  kaydet();
 }
@@ -435,52 +654,109 @@ function sil(id,sid=null){
 
  if(tur==="bolumler"){
   const s=db.sezonlar.find(x=>Number(x.id)===Number(sid));
-  if(s)s.bolumler=s.bolumler.filter(x=>Number(x.id)!==Number(id));
+
+  if(s){
+   s.bolumler=(s.bolumler||[]).filter(
+    x=>Number(x.id)!==Number(id)
+   );
+  }
  }else{
-  db[tur]=db[tur].filter(x=>Number(x.id)!==Number(id));
+  db[tur]=db[tur].filter(
+   x=>Number(x.id)!==Number(id)
+  );
  }
+
  kaydet();
 }
 
 function indir(tur){
  let data;
- if(tur==="yedek")data=db;
- else data={[tur]:db[tur]};
 
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ if(tur==="yedek"){
+  data=db;
+ }else{
+  data={[tur]:db[tur]};
+ }
+
+ const blob=new Blob(
+  [JSON.stringify(data,null,2)],
+  {type:"application/json"}
+ );
+
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
+
  a.href=url;
- a.download=tur==="yedek"?"berat-evrenleri-yedek.json":tur+".json";
+ a.download=tur==="yedek"
+  ?"berat-evrenleri-yedek.json"
+  :tur+".json";
+
+ document.body.appendChild(a);
  a.click();
- URL.revokeObjectURL(url);
+ a.remove();
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+
  durum("İndirme hazırlandı.");
 }
 
 function iceAktar(){
  const file=document.getElementById("dosya").files[0];
  const t=document.getElementById("dosyaTuru").value;
- if(!file){alert("Önce dosya seç!");return;}
+
+ if(!file){
+  alert("Önce dosya seç!");
+  return;
+ }
 
  const reader=new FileReader();
+
  reader.onload=function(){
   try{
    const x=JSON.parse(reader.result);
+
    if(t==="yedek"){
-    if(!Array.isArray(x.karakterler)||!Array.isArray(x.dunyalar)||!Array.isArray(x.sezonlar))throw Error("Yedek biçimi hatalı.");
-    db=x;
+    if(
+     !Array.isArray(x.karakterler)||
+     !Array.isArray(x.dunyalar)||
+     !Array.isArray(x.sezonlar)
+    ){
+     throw Error("Yedek biçimi hatalı.");
+    }
+
+    db={
+     karakterler:x.karakterler,
+     dunyalar:x.dunyalar,
+     sezonlar:x.sezonlar
+    };
    }else{
     const arr=Array.isArray(x)?x:x[t];
-    if(!Array.isArray(arr))throw Error("JSON biçimi hatalı.");
+
+    if(!Array.isArray(arr)){
+     throw Error("JSON biçimi hatalı.");
+    }
+
     db[t]=arr;
    }
-   kaydet();
-   sezonlariDoldur();
-   alert("İçe aktarma tamamlandı!");
-  }catch(e){alert("Hata: "+e.message);}
+
+   if(kaydet()){
+    sezonlariDoldur();
+    listele();
+    alert("İçe aktarma tamamlandı!");
+   }
+
+  }catch(e){
+   alert("Hata: "+e.message);
+  }
  };
+
+ reader.onerror=function(){
+  alert("Dosya okunamadı.");
+ };
+
  reader.readAsText(file);
 }
+
 </script>
 </body>
 </html>
