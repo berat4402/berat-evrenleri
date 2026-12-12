@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yönetim Paneli - BERAT EVRENLERİ</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #080d18;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+h1, h2 { color: #e5bd45; }
+
+.panel {
+  background: #121d30;
+  border: 1px solid #c9a227;
+  border-radius: 14px;
+  padding: 20px;
+  margin: 18px 0;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+button {
+  background: #1c2b43;
+  color: #e5bd45;
+  border: 1px solid #c9a227;
+  border-radius: 9px;
+  padding: 14px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover { background: #293d5b; }
+
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0 14px;
+  border: 1px solid #344761;
+  border-radius: 8px;
+  background: #080d18;
+  color: white;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+label {
+  color: #e5bd45;
+  display: block;
+}
+
+.kayit {
+  background: #1c2b43;
+  padding: 14px;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+
+.geri {
+  display: inline-block;
+  color: #e5bd45;
+  text-decoration: none;
+  margin-top: 15px;
+}
+
+.gizli { display: none; }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <h1>BERAT EVRENLERİ</h1>
+  <p>YÖNETİM PANELİ</p>
+</header>
+
+<div class="panel">
+  <h2>İçerik Yönetimi</h2>
+  <div class="menu">
+    <button onclick="bolumAc('karakter')">Karakterler</button>
+    <button onclick="bolumAc('dunya')">Dünyalar</button>
+    <button onclick="bolumAc('sezon')">Sezonlar</button>
+    <button onclick="bolumAc('bolum')">Bölümler</button>
+  </div>
+</div>
+
+<div class="panel gizli" id="karakter">
+  <h2>Karakter Yönetimi</h2>
+  <label>Karakter adı</label>
+  <input id="karakterAdi" placeholder="Karakter adı">
+
+  <label>Evren</label>
+  <select id="karakterEvren">
+    <option>Vanking Evreni</option>
+    <option>Altın Evreni</option>
+    <option>LastKing</option>
+    <option>Galaksi Evreni</option>
+    <option>Noi Evreni</option>
+  </select>
+
+  <label>Yaş</label>
+  <input id="karakterYas" type="number" placeholder="Yaş">
+
+  <label>Durum</label>
+  <input id="karakterDurum" placeholder="Hayatta, Kayıp...">
+
+  <button onclick="karakterOnizle()">Bilgileri Kontrol Et</button>
+  <pre id="karakterSonuc"></pre>
+</div>
+
+<div class="panel gizli" id="dunya">
+  <h2>Dünya Yönetimi</h2>
+  <label>Dünya adı</label>
+  <input id="dunyaAdi" placeholder="Dünya adı">
+
+  <label>Evren</label>
+  <select id="dunyaEvren">
+    <option>Vanking Evreni</option>
+    <option>Altın Evreni</option>
+    <option>LastKing</option>
+    <option>Galaksi Evreni</option>
+    <option>Noi Evreni</option>
+  </select>
+
+  <label>Dünya bilgisi</label>
+  <textarea id="dunyaBilgi" placeholder="Dünya hakkında bilgiler"></textarea>
+
+  <button onclick="dunyaOnizle()">Bilgileri Kontrol Et</button>
+  <pre id="dunyaSonuc"></pre>
+</div>
+
+<div class="panel gizli" id="sezon">
+  <h2>Sezon Yönetimi</h2>
+  <label>Sezon adı</label>
+  <input id="sezonAdi" placeholder="1. Sezon">
+
+  <label>Evren</label>
+  <select id="sezonEvren">
+    <option>Vanking Evreni</option>
+    <option>Altın Evreni</option>
+    <option>LastKing</option>
+    <option>Galaksi Evreni</option>
+    <option>Noi Evreni</option>
+  </select>
+
+  <label>Durum</label>
+  <select id="sezonDurum">
+    <option>Yayında</option>
+    <option>Hazırlanıyor</option>
+    <option>Tamamlandı</option>
+  </select>
+
+  <button onclick="sezonOnizle()">Bilgileri Kontrol Et</button>
+  <pre id="sezonSonuc"></pre>
+</div>
+
+<div class="panel gizli" id="bolum">
+  <h2>Bölüm Yönetimi</h2>
+  <label>Sezon ID</label>
+  <input id="bolumSezonId" type="number" placeholder="1">
+
+  <label>Bölüm adı</label>
+  <input id="bolumAdi" placeholder="1. Bölüm">
+
+  <label>Açıklama</label>
+  <textarea id="bolumAciklama" placeholder="Bölüm açıklaması"></textarea>
+
+  <label>Görünen karakterler</label>
+  <input id="bolumKarakterler" placeholder="Vanking, HAVKAR">
+
+  <button onclick="bolumOnizle()">Bilgileri Kontrol Et</button>
+  <pre id="bolumSonuc"></pre>
+</div>
+
+<div class="panel">
+  <h2>Bilgi</h2>
+  <p>Bu ilk sürüm yalnızca bilgileri hazırlayıp kontrol eder. Henüz GitHub dosyalarına kayıt yapmaz.</p>
+  <p>Kalıcı kayıt ve güvenli yönetici girişi sonraki aşamada bağlanacak.</p>
+</div>
+
+<a class="geri" href="index.html">← Ana Sayfaya Dön</a>
+
+</div>
+
+<script>
+function bolumAc(id) {
+  document.querySelectorAll(".panel.gizli").forEach(panel => {
+    panel.classList.add("gizli");
+  });
+
+  document.getElementById(id).classList.remove("gizli");
+}
+
+function karakterOnizle() {
+  const veri = {
+    ad: document.getElementById("karakterAdi").value,
+    evren: document.getElementById("karakterEvren").value,
+    yas: document.getElementById("karakterYas").value,
+    durum: document.getElementById("karakterDurum").value
+  };
+
+  document.getElementById("karakterSonuc").textContent =
+    JSON.stringify(veri, null, 2);
+}
+
+function dunyaOnizle() {
+  const veri = {
+    ad: document.getElementById("dunyaAdi").value,
+    evren: document.getElementById("dunyaEvren").value,
+    bilgi: document.getElementById("dunyaBilgi").value
+  };
+
+  document.getElementById("dunyaSonuc").textContent =
+    JSON.stringify(veri, null, 2);
+}
+
+function sezonOnizle() {
+  const veri = {
+    ad: document.getElementById("sezonAdi").value,
+    evren: document.getElementById("sezonEvren").value,
+    durum: document.getElementById("sezonDurum").value
+  };
+
+  document.getElementById("sezonSonuc").textContent =
+    JSON.stringify(veri, null, 2);
+}
+
+function bolumOnizle() {
+  const veri = {
+    sezonId: document.getElementById("bolumSezonId").value,
+    ad: document.getElementById("bolumAdi").value,
+    aciklama: document.getElementById("bolumAciklama").value,
+    karakterler: document.getElementById("bolumKarakterler").value
+      .split(",")
+      .map(x => x.trim())
+      .filter(Boolean)
+  };
+
+  document.getElementById("bolumSonuc").textContent =
+    JSON.stringify(veri, null, 2);
+}
+</script>
+
+</body>
+  </html>
+  
