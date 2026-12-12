@@ -4,9 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dünya - BERAT EVRENLERİ</title>
+  <title>BERAT EVRENLERİ - Dünya</title>
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       padding: 20px;
@@ -15,13 +19,17 @@
       font-family: Arial, sans-serif;
     }
 
-    .kutu {
-      max-width: 700px;
+    .container {
+      max-width: 750px;
       margin: 30px auto;
-      padding: 25px;
+    }
+
+    .kutu {
       background: #121d30;
       border: 1px solid #c9a227;
       border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 20px;
     }
 
     h1 {
@@ -31,41 +39,58 @@
 
     h2 {
       color: #e5bd45;
-      margin-top: 25px;
+      font-size: 19px;
     }
 
     .bilgi {
       background: #1c2b43;
-      padding: 13px;
-      border-radius: 8px;
-      margin: 10px 0;
+      padding: 15px;
+      border-radius: 9px;
+      margin-top: 10px;
     }
 
     li {
-      margin: 10px 0;
+      margin: 12px 0;
     }
 
     a {
       color: #e5bd45;
       text-decoration: none;
     }
+
+    .geri {
+      display: inline-block;
+      padding: 12px 18px;
+      background: #1c2b43;
+      border-radius: 8px;
+    }
   </style>
 </head>
 
 <body>
 
-<div class="kutu" id="dunya">
-  Dünya yükleniyor...
+<div class="container">
+  <div class="kutu" id="dunya">
+    <h1>Dünya yükleniyor...</h1>
+  </div>
+
+  <a class="geri" href="index.html">← Ana Sayfaya Dön</a>
 </div>
 
 <script>
-const id = new URLSearchParams(location.search).get("id");
+async function dunyayiYukle() {
+  const alan = document.getElementById("dunya");
+  const id = new URLSearchParams(location.search).get("id");
 
-fetch("dunyalar.json")
-  .then(response => response.json())
-  .then(data => {
-    const dunya = data.dunyalar.find(d => d.id == id);
-    const alan = document.getElementById("dunya");
+  try {
+    const cevap = await fetch("dunyalar.json");
+
+    if (!cevap.ok) {
+      throw new Error("dunyalar.json bulunamadı.");
+    }
+
+    const data = await cevap.json();
+    const dunya = data.dunyalar.find(d => String(d.id) === id);
 
     if (!dunya) {
       alan.innerHTML = "<h1>Dünya bulunamadı</h1>";
@@ -78,37 +103,37 @@ fetch("dunyalar.json")
     alan.innerHTML = `
       <h1>${dunya.ad}</h1>
 
-      <div class="bilgi">
-        <strong>Bağlı olduğu evren:</strong>
-        ${dunya.evren || "Belirtilmemiş"}
-      </div>
+      <h2>Bağlı Olduğu Evren</h2>
+      <div class="bilgi">${dunya.evren || "Belirtilmemiş"}</div>
 
       <h2>Dünya Hakkında</h2>
+      <div class="bilgi">${dunya.bilgi || "Bilgi eklenmemiş."}</div>
+
+      <h2>Yaşayan Karakterler</h2>
       <div class="bilgi">
-        ${dunya.bilgi || "Bilgi eklenmemiş."}
+        ${karakterler.length
+          ? "<ul>" + karakterler.map(k => `<li>${k}</li>`).join("") + "</ul>"
+          : "Henüz karakter eklenmemiş."}
       </div>
 
-      <h2>Bu Dünyada Yaşayan Karakterler</h2>
-      <ul>
-        ${karakterler.length
-          ? karakterler.map(k => `<li>${k}</li>`).join("")
-          : "<li>Henüz karakter eklenmemiş.</li>"}
-      </ul>
-
       <h2>Öğretilen Güçler</h2>
-      <ul>
+      <div class="bilgi">
         ${gucler.length
-          ? gucler.map(g => `<li>${g}</li>`).join("")
-          : "<li>Henüz güç eklenmemiş.</li>"}
-      </ul>
-
-      <a href="index.html">← Ana Sayfaya Dön</a>
+          ? "<ul>" + gucler.map(g => `<li>${g}</li>`).join("") + "</ul>"
+          : "Henüz güç eklenmemiş."}
+      </div>
     `;
-  })
-  .catch(() => {
-    document.getElementById("dunya").innerHTML =
-      "<h1>Dünya bilgileri yüklenemedi.</h1>";
-  });
+
+  } catch (hata) {
+    alan.innerHTML = `
+      <h1>Bir hata oluştu</h1>
+      <div class="bilgi">${hata.message}</div>
+      <p>dunyalar.json dosyasının adını ve içeriğini kontrol et.</p>
+    `;
+  }
+}
+
+dunyayiYukle();
 </script>
 
 </body>
