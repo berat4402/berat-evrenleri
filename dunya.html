@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dünya - BERAT EVRENLERİ</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #080d18;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .kutu {
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 25px;
+      background: #121d30;
+      border: 1px solid #c9a227;
+      border-radius: 15px;
+    }
+
+    h1 {
+      color: #e5bd45;
+      text-align: center;
+    }
+
+    h2 {
+      color: #e5bd45;
+      margin-top: 25px;
+    }
+
+    .bilgi {
+      background: #1c2b43;
+      padding: 13px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+
+    li {
+      margin: 10px 0;
+    }
+
+    a {
+      color: #e5bd45;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="kutu" id="dunya">
+  Dünya yükleniyor...
+</div>
+
+<script>
+const id = new URLSearchParams(location.search).get("id");
+
+fetch("dunyalar.json")
+  .then(response => response.json())
+  .then(data => {
+    const dunya = data.dunyalar.find(d => d.id == id);
+    const alan = document.getElementById("dunya");
+
+    if (!dunya) {
+      alan.innerHTML = "<h1>Dünya bulunamadı</h1>";
+      return;
+    }
+
+    const karakterler = dunya.karakterler || [];
+    const gucler = dunya.ogretilenGucler || [];
+
+    alan.innerHTML = `
+      <h1>${dunya.ad}</h1>
+
+      <div class="bilgi">
+        <strong>Bağlı olduğu evren:</strong>
+        ${dunya.evren || "Belirtilmemiş"}
+      </div>
+
+      <h2>Dünya Hakkında</h2>
+      <div class="bilgi">
+        ${dunya.bilgi || "Bilgi eklenmemiş."}
+      </div>
+
+      <h2>Bu Dünyada Yaşayan Karakterler</h2>
+      <ul>
+        ${karakterler.length
+          ? karakterler.map(k => `<li>${k}</li>`).join("")
+          : "<li>Henüz karakter eklenmemiş.</li>"}
+      </ul>
+
+      <h2>Öğretilen Güçler</h2>
+      <ul>
+        ${gucler.length
+          ? gucler.map(g => `<li>${g}</li>`).join("")
+          : "<li>Henüz güç eklenmemiş.</li>"}
+      </ul>
+
+      <a href="index.html">← Ana Sayfaya Dön</a>
+    `;
+  })
+  .catch(() => {
+    document.getElementById("dunya").innerHTML =
+      "<h1>Dünya bilgileri yüklenemedi.</h1>";
+  });
+</script>
+
+</body>
+</html>
