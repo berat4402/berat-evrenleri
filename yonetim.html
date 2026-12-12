@@ -1,273 +1,569 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yönetim Paneli - BERAT EVRENLERİ</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BERAT EVRENLERİ - Yönetim</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  padding: 20px;
-  background: #080d18;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-.container {
-  max-width: 850px;
-  margin: auto;
-}
-
-header {
-  text-align: center;
-  padding: 25px 10px;
-}
-
-h1, h2 { color: #e5bd45; }
-
-.panel {
-  background: #121d30;
-  border: 1px solid #c9a227;
-  border-radius: 14px;
-  padding: 20px;
-  margin: 18px 0;
-}
-
-.menu {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 12px;
-}
-
-button {
-  background: #1c2b43;
-  color: #e5bd45;
-  border: 1px solid #c9a227;
-  border-radius: 9px;
-  padding: 14px;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-button:hover { background: #293d5b; }
-
-input, textarea, select {
-  width: 100%;
-  padding: 12px;
-  margin: 7px 0 14px;
-  border: 1px solid #344761;
-  border-radius: 8px;
-  background: #080d18;
-  color: white;
-}
-
-textarea {
-  min-height: 90px;
-  resize: vertical;
-}
-
-label {
-  color: #e5bd45;
-  display: block;
-}
-
-.kayit {
-  background: #1c2b43;
-  padding: 14px;
-  border-radius: 8px;
-  margin: 10px 0;
-}
-
-.geri {
-  display: inline-block;
-  color: #e5bd45;
-  text-decoration: none;
-  margin-top: 15px;
-}
-
-.gizli { display: none; }
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:#080d18;color:white;font-family:Arial,sans-serif}
+.container{max-width:900px;margin:auto}
+header{text-align:center;padding:20px}
+h1,h2{color:#e5bd45}
+.panel{background:#121d30;border:1px solid #c9a227;border-radius:13px;padding:17px;margin:15px 0}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+button,.btn{background:#1c2b43;color:#e5bd45;border:1px solid #c9a227;border-radius:8px;padding:12px;font-size:14px;cursor:pointer}
+button:hover{background:#293d5b}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #344761;border-radius:8px;background:#080d18;color:white}
+textarea{min-height:85px;resize:vertical}
+label{display:block;color:#e5bd45;margin-top:5px}
+.hidden{display:none}
+.item{background:#1c2b43;padding:13px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere}
+.item button{margin:5px 3px 0 0}
+.small{font-size:12px;color:#b8c4d6}
+.danger{border-color:#a94343;color:#ffaaaa}
+.success{color:#8ee0a0}
+.warning{color:#f4d477}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{flex:1}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b9d9ff}
+hr{border:0;border-top:1px solid #344761;margin:18px 0}
+a{color:#e5bd45}
 </style>
 </head>
-
 <body>
 <div class="container">
 
 <header>
-  <h1>BERAT EVRENLERİ</h1>
-  <p>YÖNETİM PANELİ</p>
+<h1>BERAT EVRENLERİ</h1>
+<p>YÖNETİM PANELİ</p>
+<p class="small">Kişisel içerik düzenleme alanı</p>
 </header>
 
 <div class="panel">
-  <h2>İçerik Yönetimi</h2>
-  <div class="menu">
-    <button onclick="bolumAc('karakter')">Karakterler</button>
-    <button onclick="bolumAc('dunya')">Dünyalar</button>
-    <button onclick="bolumAc('sezon')">Sezonlar</button>
-    <button onclick="bolumAc('bolum')">Bölümler</button>
-  </div>
+<h2>İçerik Yönetimi</h2>
+<div class="menu">
+<button onclick="ac('karakter')">Karakterler</button>
+<button onclick="ac('dunya')">Dünyalar</button>
+<button onclick="ac('sezon')">Sezonlar</button>
+<button onclick="ac('bolum')">Bölümler</button>
 </div>
-
-<div class="panel gizli" id="karakter">
-  <h2>Karakter Yönetimi</h2>
-  <label>Karakter adı</label>
-  <input id="karakterAdi" placeholder="Karakter adı">
-
-  <label>Evren</label>
-  <select id="karakterEvren">
-    <option>Vanking Evreni</option>
-    <option>Altın Evreni</option>
-    <option>LastKing</option>
-    <option>Galaksi Evreni</option>
-    <option>Noi Evreni</option>
-  </select>
-
-  <label>Yaş</label>
-  <input id="karakterYas" type="number" placeholder="Yaş">
-
-  <label>Durum</label>
-  <input id="karakterDurum" placeholder="Hayatta, Kayıp...">
-
-  <button onclick="karakterOnizle()">Bilgileri Kontrol Et</button>
-  <pre id="karakterSonuc"></pre>
-</div>
-
-<div class="panel gizli" id="dunya">
-  <h2>Dünya Yönetimi</h2>
-  <label>Dünya adı</label>
-  <input id="dunyaAdi" placeholder="Dünya adı">
-
-  <label>Evren</label>
-  <select id="dunyaEvren">
-    <option>Vanking Evreni</option>
-    <option>Altın Evreni</option>
-    <option>LastKing</option>
-    <option>Galaksi Evreni</option>
-    <option>Noi Evreni</option>
-  </select>
-
-  <label>Dünya bilgisi</label>
-  <textarea id="dunyaBilgi" placeholder="Dünya hakkında bilgiler"></textarea>
-
-  <button onclick="dunyaOnizle()">Bilgileri Kontrol Et</button>
-  <pre id="dunyaSonuc"></pre>
-</div>
-
-<div class="panel gizli" id="sezon">
-  <h2>Sezon Yönetimi</h2>
-  <label>Sezon adı</label>
-  <input id="sezonAdi" placeholder="1. Sezon">
-
-  <label>Evren</label>
-  <select id="sezonEvren">
-    <option>Vanking Evreni</option>
-    <option>Altın Evreni</option>
-    <option>LastKing</option>
-    <option>Galaksi Evreni</option>
-    <option>Noi Evreni</option>
-  </select>
-
-  <label>Durum</label>
-  <select id="sezonDurum">
-    <option>Yayında</option>
-    <option>Hazırlanıyor</option>
-    <option>Tamamlandı</option>
-  </select>
-
-  <button onclick="sezonOnizle()">Bilgileri Kontrol Et</button>
-  <pre id="sezonSonuc"></pre>
-</div>
-
-<div class="panel gizli" id="bolum">
-  <h2>Bölüm Yönetimi</h2>
-  <label>Sezon ID</label>
-  <input id="bolumSezonId" type="number" placeholder="1">
-
-  <label>Bölüm adı</label>
-  <input id="bolumAdi" placeholder="1. Bölüm">
-
-  <label>Açıklama</label>
-  <textarea id="bolumAciklama" placeholder="Bölüm açıklaması"></textarea>
-
-  <label>Görünen karakterler</label>
-  <input id="bolumKarakterler" placeholder="Vanking, HAVKAR">
-
-  <button onclick="bolumOnizle()">Bilgileri Kontrol Et</button>
-  <pre id="bolumSonuc"></pre>
 </div>
 
 <div class="panel">
-  <h2>Bilgi</h2>
-  <p>Bu ilk sürüm yalnızca bilgileri hazırlayıp kontrol eder. Henüz GitHub dosyalarına kayıt yapmaz.</p>
-  <p>Kalıcı kayıt ve güvenli yönetici girişi sonraki aşamada bağlanacak.</p>
+<h2>Veri Yönetimi</h2>
+<p class="small">Mevcut JSON dosyalarını içe aktarabilir veya düzenlemelerini yedekleyebilirsin.</p>
+
+<label>İçe aktarılacak dosya türü</label>
+<select id="importType">
+<option value="karakterler">Karakterler JSON</option>
+<option value="dunyalar">Dünyalar JSON</option>
+<option value="sezonlar">Sezonlar JSON</option>
+<option value="all">Tüm yedek</option>
+</select>
+<input type="file" id="importFile" accept=".json,application/json">
+<button onclick="iceAktar()">JSON Dosyasını İçe Aktar</button>
+<hr>
+<button onclick="yedekIndir()">Tüm Verileri Yedekle</button>
+<button onclick="tumunuSil()" class="danger">Bu Cihazdaki Taslakları Sil</button>
+<p id="dataMessage" class="small"></p>
 </div>
 
-<a class="geri" href="index.html">← Ana Sayfaya Dön</a>
+<div class="panel">
+<h2 id="formTitle">Düzenleme Alanı</h2>
+<p class="small">Bir kategori seçerek başlayabilirsin.</p>
+<div id="editor" class="hidden">
+<form id="editForm">
+<div id="fields"></div>
+<button type="submit">Kaydet</button>
+<button type="button" onclick="formTemizle()">Formu Temizle</button>
+</form>
+</div>
+</div>
 
+<div class="panel">
+<h2 id="listTitle">Kayıtlar</h2>
+<label>Kayıt görünümü</label>
+<select id="viewMode" onchange="listele()">
+<option value="active">Aktif kayıtlar</option>
+<option value="archive">Arşivdekiler</option>
+<option value="all">Tüm kayıtlar</option>
+</select>
+<div id="records"></div>
+</div>
+
+<div class="panel">
+<h2>Durum</h2>
+<p id="status" class="success">Taslak sistemi hazır.</p>
+<p class="small">Değişiklikler bu tarayıcıda saklanır. GitHub'daki dosyalar otomatik değiştirilmez.</p>
+</div>
+
+<a href="index.html">← Ana Sayfaya Dön</a>
 </div>
 
 <script>
-function bolumAc(id) {
-  document.querySelectorAll(".panel.gizli").forEach(panel => {
-    panel.classList.add("gizli");
+const STORAGE_KEY = "berat_evrenleri_kisisel_v1";
+
+const varsayilan = {
+  karakterler: [],
+  dunyalar: [],
+  sezonlar: []
+};
+
+let db = yukle();
+let seciliTur = "";
+let duzenlenenId = null;
+let duzenlenenSezonId = null;
+
+function yukle(){
+  try{
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if(data && typeof data === "object"){
+      return {
+        karakterler: Array.isArray(data.karakterler) ? data.karakterler : [],
+        dunyalar: Array.isArray(data.dunyalar) ? data.dunyalar : [],
+        sezonlar: Array.isArray(data.sezonlar) ? data.sezonlar : []
+      };
+    }
+  }catch(e){}
+  return structuredClone(varsayilan);
+}
+
+function kaydet(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(db));
+    document.getElementById("status").textContent =
+      "Değişiklikler bu cihazın tarayıcısına kaydedildi.";
+    listele();
+  }catch(e){
+    document.getElementById("status").textContent =
+      "Kayıt başarısız. Tarayıcı depolama alanını kontrol et.";
+  }
+}
+
+function mesaj(yazi){
+  document.getElementById("dataMessage").textContent=yazi;
+}
+
+function ac(tur){
+  seciliTur=tur;
+  duzenlenenId=null;
+  duzenlenenSezonId=null;
+  formTemizle();
+
+  document.getElementById("editor").classList.remove("hidden");
+  document.getElementById("formTitle").textContent =
+    tur.charAt(0).toUpperCase()+tur.slice(1)+" Yönetimi";
+
+  alanlariOlustur();
+  listele();
+}
+
+function alan(label,id,placeholder="",type="text"){
+  return `<label>${label}</label>
+  <input id="${id}" type="${type}" placeholder="${placeholder}">`;
+}
+
+function metin(label,id,placeholder=""){
+  return `<label>${label}</label>
+  <textarea id="${id}" placeholder="${placeholder}"></textarea>`;
+}
+
+function alanlariOlustur(){
+  let html="";
+
+  if(seciliTur==="karakter"){
+    html=
+      alan("Karakter adı","ad","Karakter adı")+
+      secimEvren("evren")+
+      alan("Yaş","yas","Yaş","number")+
+      alan("Durum","durum","Hayatta, Kayıp...")+
+      alan("Anne","anne","Anne adı")+
+      alan("Baba","baba","Baba adı")+
+      alan("Kardeşler (virgülle ayır)","kardesler","Örnek: Azer, Fırat")+
+      alan("Abiler (virgülle ayır)","abiler","Abi isimleri")+
+      alan("Güçler (virgülle ayır)","gucler","Güç isimleri")+
+      metin("Spoiler / Gizli bilgi","spoiler","Gizli bilgiler");
+  }
+
+  if(seciliTur==="dunya"){
+    html=
+      alan("Dünya adı","ad","Dünya adı")+
+      secimEvren("evren")+
+      metin("Dünya bilgisi","bilgi","Dünya hakkında bilgiler")+
+      alan("Karakterler (virgülle ayır)","karakterler","Vanking, HAVKAR")+
+      alan("Öğretilen güçler (virgülle ayır)","ogretilenGucler","Güçler")+
+      metin("Spoiler / Gizli bilgi","spoiler","Gizli bilgiler");
+  }
+
+  if(seciliTur==="sezon"){
+    html=
+      alan("Sezon adı","ad","1. Sezon")+
+      secimEvren("evren")+
+      `<label>Durum</label>
+      <select id="durum">
+        <option>Yayında</option>
+        <option>Hazırlanıyor</option>
+        <option>Tamamlandı</option>
+      </select>`+
+      metin("Spoiler / Gizli bilgi","spoiler","Gizli bilgiler");
+  }
+
+  if(seciliTur==="bolum"){
+    html=
+      `<label>Sezon</label><select id="sezonId"></select>`+
+      alan("Bölüm adı","ad","1. Bölüm")+
+      metin("Açıklama","aciklama","Bölüm açıklaması")+
+      alan("Karakterler (virgülle ayır)","karakterler","Vanking, HAVKAR")+
+      metin("Spoiler / Gizli bilgi","spoiler","Gizli bilgiler");
+  }
+
+  document.getElementById("fields").innerHTML=html;
+
+  if(seciliTur==="bolum") sezonSecenekleri();
+}
+
+function secimEvren(id){
+  return `<label>Evren</label>
+  <select id="${id}">
+    <option>Vanking Evreni</option>
+    <option>Altın Evreni</option>
+    <option>LastKing</option>
+    <option>Galaksi Evreni</option>
+    <option>Noi Evreni</option>
+  </select>`;
+}
+
+function diziYap(value){
+  return (value||"").split(",").map(x=>x.trim()).filter(Boolean);
+}
+
+function deger(id){
+  const el=document.getElementById(id);
+  return el ? el.value.trim() : "";
+}
+
+function idUret(liste){
+  return liste.reduce((max,x)=>Math.max(max,Number(x.id)||0),0)+1;
+}
+
+function formTemizle(){
+  document.getElementById("editForm").reset();
+  duzenlenenId=null;
+  duzenlenenSezonId=null;
+  document.getElementById("formTitle").textContent =
+    seciliTur ? seciliTur+" Yönetimi" : "Düzenleme Alanı";
+}
+
+document.getElementById("editForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!seciliTur)return;
+
+  if(seciliTur==="bolum"){
+    bolumKaydet();
+    return;
+  }
+
+  const liste=db[seciliTur];
+  let veri={};
+
+  if(seciliTur==="karakter"){
+    veri={
+      ad:deger("ad"),
+      evren:deger("evren"),
+      yas:Number(deger("yas"))||0,
+      durum:deger("durum"),
+      anne:deger("anne"),
+      baba:deger("baba"),
+      kardesler:diziYap(deger("kardesler")),
+      abiler:diziYap(deger("abiler")),
+      gucler:diziYap(deger("gucler")),
+      spoiler:deger("spoiler")
+    };
+  }
+
+  if(seciliTur==="dunya"){
+    veri={
+      ad:deger("ad"),
+      evren:deger("evren"),
+      bilgi:deger("bilgi"),
+      karakterler:diziYap(deger("karakterler")),
+      ogretilenGucler:diziYap(deger("ogretilenGucler")),
+      spoiler:deger("spoiler")
+    };
+  }
+
+  if(seciliTur==="sezon"){
+    veri={
+      ad:deger("ad"),
+      evren:deger("evren"),
+      durum:deger("durum"),
+      bolumler:[],
+      spoiler:deger("spoiler")
+    };
+  }
+
+  if(!veri.ad){
+    alert("İsim alanı boş bırakılamaz.");
+    return;
+  }
+
+  if(duzenlenenId!==null){
+    const index=liste.findIndex(x=>Number(x.id)===Number(duzenlenenId));
+    if(index!==-1){
+      veri.id=liste[index].id;
+      veri.arsivde=liste[index].arsivde||false;
+      if(seciliTur==="sezon") veri.bolumler=liste[index].bolumler||[];
+      liste[index]=veri;
+    }
+  }else{
+    veri.id=idUret(liste);
+    veri.arsivde=false;
+    liste.push(veri);
+  }
+
+  kaydet();
+  formTemizle();
+  alert("Kayıt tamamlandı!");
+});
+
+function sezonSecenekleri(){
+  const select=document.getElementById("sezonId");
+  if(!select)return;
+  select.innerHTML=db.sezonlar.map(s=>
+    `<option value="${s.id}">${guvenli(s.ad)} - ${guvenli(s.evren)}</option>`
+  ).join("");
+}
+
+function bolumKaydet(){
+  const sezonId=Number(deger("sezonId"));
+  const sezon=db.sezonlar.find(s=>Number(s.id)===sezonId);
+  if(!sezon){
+    alert("Önce bir sezon oluşturmalısın.");
+    return;
+  }
+
+  if(!deger("ad")){
+    alert("Bölüm adı boş bırakılamaz.");
+    return;
+  }
+
+  if(!Array.isArray(sezon.bolumler)) sezon.bolumler=[];
+
+  const veri={
+    id:duzenlenenId!==null ? duzenlenenId :
+      idUret(sezon.bolumler),
+    ad:deger("ad"),
+    aciklama:deger("aciklama"),
+    karakterler:diziYap(deger("karakterler")),
+    spoiler:deger("spoiler"),
+    arsivde:false
+  };
+
+  if(duzenlenenId!==null){
+    const i=sezon.bolumler.findIndex(x=>Number(x.id)===Number(duzenlenenId));
+    if(i!==-1){
+      veri.arsivde=sezon.bolumler[i].arsivde||false;
+      sezon.bolumler[i]=veri;
+    }
+  }else{
+    sezon.bolumler.push(veri);
+  }
+
+  kaydet();
+  formTemizle();
+  alert("Bölüm kaydedildi!");
+}
+
+function guvenli(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function listele(){
+  const area=document.getElementById("records");
+  const mode=document.getElementById("viewMode").value;
+  let items=[];
+
+  if(seciliTur==="bolum"){
+    db.sezonlar.forEach(s=>{
+      (s.bolumler||[]).forEach(b=>{
+        items.push({
+          ...b,
+          sezonId:s.id,
+          sezonAdi:s.ad,
+          evren:s.evren
+        });
+      });
+    });
+  }else if(seciliTur){
+    items=db[seciliTur].map(x=>({...x}));
+  }else{
+    area.innerHTML="<p class='small'>Önce bir kategori seç.</p>";
+    return;
+  }
+
+  items=items.filter(x=>{
+    if(mode==="active")return !x.arsivde;
+    if(mode==="archive")return !!x.arsivde;
+    return true;
   });
 
-  document.getElementById(id).classList.remove("gizli");
+  if(!items.length){
+    area.innerHTML="<p class='small'>Burada henüz kayıt yok.</p>";
+    return;
+  }
+
+  area.innerHTML=items.map(x=>{
+    const baslik=x.ad||"İsimsiz kayıt";
+    const alt=x.sezonAdi ? "Sezon: "+x.sezonAdi :
+      (x.evren||"");
+    return `<div class="item">
+      <strong>${guvenli(baslik)}</strong>
+      <p class="small">${guvenli(alt)}</p>
+      ${x.arsivde ? "<span class='warning'>Arşivde</span>" : ""}
+      <div class="actions">
+        <button onclick="duzenle(${x.id},${x.sezonId??"null"})">Düzenle</button>
+        <button onclick="arsivle(${x.id},${x.sezonId??"null"})">${x.arsivde?"Arşivden çıkar":"Arşivle"}</button>
+        <button class="danger" onclick="sil(${x.id},${x.sezonId??"null"})">Sil</button>
+      </div>
+    </div>`;
+  }).join("");
 }
 
-function karakterOnizle() {
-  const veri = {
-    ad: document.getElementById("karakterAdi").value,
-    evren: document.getElementById("karakterEvren").value,
-    yas: document.getElementById("karakterYas").value,
-    durum: document.getElementById("karakterDurum").value
+function duzenle(id,sezonId=null){
+  duzenlenenId=id;
+  duzenlenenSezonId=sezonId;
+
+  if(seciliTur==="bolum"){
+    const sezon=db.sezonlar.find(s=>Number(s.id)===Number(sezonId));
+    const x=sezon?.bolumler?.find(b=>Number(b.id)===Number(id));
+    if(!x)return;
+    sezonSecenekleri();
+    document.getElementById("sezonId").value=sezonId;
+    doldur("ad",x.ad);
+    doldur("aciklama",x.aciklama);
+    doldur("karakterler",(x.karakterler||[]).join(", "));
+    doldur("spoiler",x.spoiler);
+  }else{
+    const x=db[seciliTur].find(a=>Number(a.id)===Number(id));
+    if(!x)return;
+
+    if(seciliTur==="karakter"){
+      ["ad","evren","yas","durum","anne","baba","spoiler"].forEach(k=>doldur(k,x[k]));
+      doldur("kardesler",(x.kardesler||[]).join(", "));
+      doldur("abiler",(x.abiler||[]).join(", "));
+      doldur("gucler",(x.gucler||[]).join(", "));
+    }
+
+    if(seciliTur==="dunya"){
+      ["ad","evren","bilgi","spoiler"].forEach(k=>doldur(k,x[k]));
+      doldur("karakterler",(x.karakterler||[]).join(", "));
+      doldur("ogretilenGucler",(x.ogretilenGucler||[]).join(", "));
+    }
+
+    if(seciliTur==="sezon"){
+      ["ad","evren","durum","spoiler"].forEach(k=>doldur(k,x[k]));
+    }
+  }
+
+  document.getElementById("editor").classList.remove("hidden");
+  document.getElementById("formTitle").textContent="Kayıt Düzenleniyor";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function doldur(id,value){
+  const el=document.getElementById(id);
+  if(el)el.value=value??"";
+}
+
+function arsivle(id,sezonId=null){
+  const x=bul(id,sezonId);
+  if(!x)return;
+  x.arsivde=!x.arsivde;
+  kaydet();
+}
+
+function bul(id,sezonId=null){
+  if(seciliTur==="bolum"){
+    const s=db.sezonlar.find(x=>Number(x.id)===Number(sezonId));
+    return s?.bolumler?.find(x=>Number(x.id)===Number(id));
+  }
+  return db[seciliTur]?.find(x=>Number(x.id)===Number(id));
+}
+
+function sil(id,sezonId=null){
+  if(!confirm("Bu kaydı kalıcı olarak silmek istiyor musun?"))return;
+
+  if(seciliTur==="bolum"){
+    const s=db.sezonlar.find(x=>Number(x.id)===Number(sezonId));
+    if(s)s.bolumler=s.bolumler.filter(x=>Number(x.id)!==Number(id));
+  }else{
+    db[seciliTur]=db[seciliTur].filter(x=>Number(x.id)!==Number(id));
+  }
+  kaydet();
+}
+
+function yedekIndir(){
+  const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="berat-evrenleri-yedek.json";
+  a.click();
+  URL.revokeObjectURL(url);
+  mesaj("Yedek dosyası hazırlandı.");
+}
+
+function iceAktar(){
+  const file=document.getElementById("importFile").files[0];
+  const type=document.getElementById("importType").value;
+  if(!file){
+    alert("Önce bir JSON dosyası seç.");
+    return;
+  }
+
+  const reader=new FileReader();
+  reader.onload=function(){
+    try{
+      const data=JSON.parse(reader.result);
+
+      if(type==="all"){
+        if(!data || !Array.isArray(data.karakterler) ||
+          !Array.isArray(data.dunyalar) ||
+          !Array.isArray(data.sezonlar)){
+          throw new Error("Yedek dosyasının biçimi hatalı.");
+        }
+        db=data;
+      }else{
+        const key=type;
+        const arr=Array.isArray(data) ? data : data[key];
+        if(!Array.isArray(arr))throw new Error("JSON biçimi uygun değil.");
+        db[key]=arr;
+      }
+
+      kaydet();
+      if(seciliTur==="bolum")sezonSecenekleri();
+      listele();
+      mesaj("JSON dosyası içe aktarıldı.");
+      alert("İçe aktarma tamamlandı!");
+    }catch(e){
+      alert("Dosya okunamadı: "+e.message);
+    }
   };
-
-  document.getElementById("karakterSonuc").textContent =
-    JSON.stringify(veri, null, 2);
+  reader.readAsText(file);
 }
 
-function dunyaOnizle() {
-  const veri = {
-    ad: document.getElementById("dunyaAdi").value,
-    evren: document.getElementById("dunyaEvren").value,
-    bilgi: document.getElementById("dunyaBilgi").value
-  };
-
-  document.getElementById("dunyaSonuc").textContent =
-    JSON.stringify(veri, null, 2);
+function tumunuSil(){
+  if(!confirm("Bu cihazdaki bütün kişisel taslaklar silinsin mi?"))return;
+  localStorage.removeItem(STORAGE_KEY);
+  db=structuredClone(varsayilan);
+  listele();
+  mesaj("Bu cihazdaki taslaklar silindi.");
 }
 
-function sezonOnizle() {
-  const veri = {
-    ad: document.getElementById("sezonAdi").value,
-    evren: document.getElementById("sezonEvren").value,
-    durum: document.getElementById("sezonDurum").value
-  };
-
-  document.getElementById("sezonSonuc").textContent =
-    JSON.stringify(veri, null, 2);
-}
-
-function bolumOnizle() {
-  const veri = {
-    sezonId: document.getElementById("bolumSezonId").value,
-    ad: document.getElementById("bolumAdi").value,
-    aciklama: document.getElementById("bolumAciklama").value,
-    karakterler: document.getElementById("bolumKarakterler").value
-      .split(",")
-      .map(x => x.trim())
-      .filter(Boolean)
-  };
-
-  document.getElementById("bolumSonuc").textContent =
-    JSON.stringify(veri, null, 2);
-}
+listele();
 </script>
-
 </body>
-  </html>
-  
+</html>
