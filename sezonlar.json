@@ -1,0 +1,21 @@
+{
+  "sezonlar": [
+    {
+      "id": 1,
+      "ad": "1. Sezon",
+      "evren": "Vanking Evreni",
+      "durum": "Yayında",
+      "bolumler": [
+        {
+          "id": 1,
+          "ad": "1. Bölüm",
+          "aciklama": "İlk bölümün bilgileri buraya yazılacak.",
+          "karakterler": [
+            "Vanking",
+            "HAVKAR"
+          ]
+        }
+      ]
+    }
+  ]
+}
